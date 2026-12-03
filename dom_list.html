@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>김병규 - 댓글 추가/삭제</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    #commentList li {
+      cursor: pointer;
+      padding: 8px 12px;
+      margin: 6px 0;
+      background-color: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+    #commentList li:hover {
+      background-color: #ffeaea;
+      text-decoration: line-through;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>김병규</h1>
+    <p class="subtitle">DOM Dynamic List</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <main class="container">
+    <section>
+      <h2>댓글 추가/삭제 프로그램</h2>
+      <p>추가된 댓글을 클릭하면 삭제됩니다.</p>
+
+      <h3>댓글 목록</h3>
+      <ul id="commentList"></ul>
+
+      <script>
+        var inputStr = prompt("추가할 댓글 내용을 입력하세요:");
+
+        if (inputStr != null && inputStr.trim() != "") {
+          // 1. 부모 요소(ul) 찾기
+          var parent = document.getElementById("commentList");
+
+          // 2. 새로운 요소(li) 생성 및 내용 채우기
+          var newLi = document.createElement("li");
+          newLi.innerHTML = inputStr;
+
+          // 3. 클릭 시 삭제되는 이벤트 리스너 등록
+          newLi.onclick = function() {
+            var p = this.parentElement; // 부모(ul) 찾기
+            p.removeChild(this); // 부모에서 나(this)를 삭제
+          };
+
+          // 4. 부모 요소에 갖다 붙이기
+          parent.appendChild(newLi);
+        }
+      </script>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 김병규. All rights reserved.</p>
+  </footer>
+</body>
+</html>
