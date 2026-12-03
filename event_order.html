@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>김병규 - 스마트 피자 주문서</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .order-form div {
+      margin-bottom: 12px;
+    }
+    .menu-item {
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      background-color: #fafafa;
+    }
+    .menu-qty {
+      width: 60px;
+      padding: 4px;
+      margin-left: 8px;
+    }
+    .input-box {
+      width: 100%;
+      max-width: 350px;
+      padding: 8px;
+      box-sizing: border-box;
+    }
+    .submit-btn {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>김병규</h1>
+    <p class="subtitle">Event Programming - Smart Pizza Order</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <main class="container">
+    <section>
+      <h2>스마트 피자 주문서</h2>
+      <form class="order-form" onsubmit="return validate(event)">
+        <div id="menu_box">
+          <h4>메뉴 [선택]</h4>
+          <div class="menu-item">
+            <input type="checkbox" class="menu-check" value="15000" onchange="recalc()">
+            콤비네이션 피자 (15,000원)
+            <input type="number" class="menu-qty" value="1" min="1" onchange="recalc()" onkeyup="recalc()"> 개
+          </div>
+          <div class="menu-item">
+            <input type="checkbox" class="menu-check" value="18000" onchange="recalc()">
+            불고기 피자 (18,000원)
+            <input type="number" class="menu-qty" value="1" min="1" onchange="recalc()" onkeyup="recalc()"> 개
+          </div>
+          <div class="menu-item">
+            <input type="checkbox" class="menu-check" value="20000" onchange="recalc()">
+            쉬림프 골드 피자 (20,000원)
+            <input type="number" class="menu-qty" value="1" min="1" onchange="recalc()" onkeyup="recalc()"> 개
+          </div>
+        </div>
+
+        <div>
+          <label for="address"><strong>배달 주소:</strong></label><br>
+          <input type="text" id="address" class="input-box" placeholder="배달받을 주소를 입력하세요" onblur="checkAddress()">
+        </div>
+
+        <div>
+          <label for="total"><strong>총 합계 금액:</strong></label><br>
+          <input type="text" id="total" class="input-box" value="0" readonly> 원
+        </div>
+
+        <button type="submit" class="submit-btn">주문하기</button>
+      </form>
+
+      <script>
+        // 가격 실시간 계산 함수
+        function recalc() {
+          var total = 0;
+          var checks = document.getElementsByClassName("menu-check");
+          var qtys = document.getElementsByClassName("menu-qty");
+
+          for (var i = 0; i < checks.length; i++) {
+            if (checks[i].checked) { // 체크된 항목만 계산
+              var price = parseInt(checks[i].value);
+              var quantity = parseInt(qtys[i].value);
+              if (!isNaN(quantity) && quantity > 0) {
+                total += price * quantity;
+              }
+            }
+          }
+          document.getElementById("total").value = total;
+        }
+
+        // 배달 주소 미입력 시 포커스 복귀 (onblur)
+        function checkAddress() {
+          var addrInput = document.getElementById("address");
+          if (addrInput.value.trim() === "") {
+            alert("배달 주소를 반드시 입력해주세요!");
+            setTimeout(function() {
+              addrInput.focus();
+            }, 0);
+          }
+        }
+
+        // 폼 전송 제어 (onsubmit)
+        function validate(e) {
+          e.preventDefault(); // 페이지 이동 막기
+
+          var total = parseInt(document.getElementById("total").value);
+          var addrInput = document.getElementById("address");
+
+          if (total === 0) {
+            alert("메뉴를 선택해주세요.");
+            return false;
+          }
+
+          if (addrInput.value.trim() === "") {
+            alert("배달 주소를 입력해주세요.");
+            addrInput.focus();
+            return false;
+          }
+
+          alert("주문 완료! 총액: " + total + "원\n배달 주소: " + addrInput.value);
+          return false;
+        }
+      </script>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 김병규. All rights reserved.</p>
+  </footer>
+</body>
+</html>
