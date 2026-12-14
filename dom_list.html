@@ -6,6 +6,9 @@
   <title>김병규 - 댓글 추가/삭제</title>
   <link rel="stylesheet" href="style.css">
   <style>
+    #commentList {
+      margin-bottom: 20px;
+    }
     #commentList li {
       cursor: pointer;
       padding: 8px 12px;
@@ -13,10 +16,36 @@
       background-color: #f9f9f9;
       border: 1px solid #ddd;
       border-radius: 5px;
+      transition: background-color 0.2s;
     }
     #commentList li:hover {
       background-color: #ffeaea;
       text-decoration: line-through;
+    }
+    .comment-input-box {
+      display: flex;
+      gap: 8px;
+      margin-top: 15px;
+    }
+    #commentInput {
+      flex: 1;
+      padding: 10px 12px;
+      font-size: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    #addBtn {
+      padding: 10px 18px;
+      font-size: 15px;
+      font-weight: bold;
+      color: white;
+      background-color: #3d6b52;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    #addBtn:hover {
+      background-color: #2f5440;
     }
   </style>
 </head>
@@ -41,16 +70,25 @@
       <h3>댓글 목록</h3>
       <ul id="commentList"></ul>
 
-      <script>
-        var inputStr = prompt("추가할 댓글 내용을 입력하세요:");
+      <!-- 댓글 목록 아래 추가 입력 영역 -->
+      <div class="comment-input-box">
+        <input type="text" id="commentInput" placeholder="추가할 댓글 내용을 입력하세요..." onkeyup="if(event.keyCode === 13) addCommentFromInput()">
+        <button id="addBtn" onclick="addCommentFromInput()">댓글 추가</button>
+      </div>
 
-        if (inputStr != null && inputStr.trim() != "") {
+      <script>
+        // 댓글 요소(li)를 생성하고 클릭 시 삭제 이벤트를 연결하는 공통 함수
+        function createCommentItem(text) {
+          if (text == null || text.trim() === "") {
+            return;
+          }
+
           // 1. 부모 요소(ul) 찾기
           var parent = document.getElementById("commentList");
 
           // 2. 새로운 요소(li) 생성 및 내용 채우기
           var newLi = document.createElement("li");
-          newLi.innerHTML = inputStr;
+          newLi.innerText = text;
 
           // 3. 클릭 시 삭제되는 이벤트 리스너 등록
           newLi.onclick = function() {
@@ -60,6 +98,26 @@
 
           // 4. 부모 요소에 갖다 붙이기
           parent.appendChild(newLi);
+        }
+
+        // 페이지 처음 접속 시 기존 실습 요구사항대로 prompt()로 첫 댓글 입력받기
+        var initialStr = prompt("추가할 댓글 내용을 입력하세요:");
+        createCommentItem(initialStr);
+
+        // 하단 입력창에서 버튼 클릭 또는 엔터키로 댓글 계속 추가하기
+        function addCommentFromInput() {
+          var inputBox = document.getElementById("commentInput");
+          var text = inputBox.value;
+
+          if (text.trim() === "") {
+            alert("댓글 내용을 입력해주세요.");
+            inputBox.focus();
+            return;
+          }
+
+          createCommentItem(text);
+          inputBox.value = ""; // 입력창 비우기
+          inputBox.focus();    // 바로 다음 댓글을 칠 수 있게 포커스 유지
         }
       </script>
     </section>
