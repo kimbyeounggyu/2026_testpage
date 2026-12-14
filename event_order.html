@@ -83,8 +83,6 @@
       </form>
 
       <script>
-        var isAlertOpen = false; // 경고창 무한 루프 방지용 변수
-
         // 가격 실시간 계산 함수
         function recalc() {
           var total = 0;
@@ -103,18 +101,11 @@
           document.getElementById("total").value = total;
         }
 
-        // 배달 주소 미입력 시 포커스 복귀 (onblur)
+        // 배달 주소 미입력 시 경고만 띄우고 포커스는 가두지 않음 (onblur)
         function checkAddress() {
-          if (isAlertOpen) return; // 이미 경고창이 뜬 상태면 중복 실행 방지
-
           var addrInput = document.getElementById("address");
           if (addrInput.value.trim() === "") {
-            isAlertOpen = true;
             alert("배달 주소를 반드시 입력해주세요!");
-            setTimeout(function() {
-              addrInput.focus();
-              isAlertOpen = false;
-            }, 50);
           }
         }
 
@@ -131,12 +122,8 @@
           }
 
           if (addrInput.value.trim() === "") {
-            isAlertOpen = true;
             alert("배달 주소를 입력해주세요.");
-            setTimeout(function() {
-              addrInput.focus();
-              isAlertOpen = false;
-            }, 50);
+            addrInput.focus();
             return false;
           }
 
