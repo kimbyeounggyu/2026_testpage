@@ -63,17 +63,29 @@
       <script>
         function changeColor() {
           var obj = document.getElementById("target");
-          obj.style.color = "red";
+          if (obj.style.color == "red") {
+            obj.style.color = ""; // 원래 글자색으로 복귀
+          } else {
+            obj.style.color = "red";
+          }
         }
 
         function changeSize() {
           var obj = document.getElementById("target");
-          obj.style.fontSize = "32px";
+          if (obj.style.fontSize == "32px") {
+            obj.style.fontSize = "20px"; // CSS 기본 크기(20px)로 복귀
+          } else {
+            obj.style.fontSize = "32px";
+          }
         }
 
         function changeBg() {
           var obj = document.getElementById("target");
-          obj.style.backgroundColor = "yellow";
+          if (obj.style.backgroundColor == "yellow") {
+            obj.style.backgroundColor = ""; // 원래 배경색으로 복귀
+          } else {
+            obj.style.backgroundColor = "yellow";
+          }
         }
 
         function toggleVisibility() {
