@@ -37,4 +37,150 @@
       border: 1px solid rgba(255, 255, 255, 0.15);
       padding: 12px 20px;
       border-radius: 12px;
-      color:
+      color: #fff;
+      font-size: 14px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+      user-select: none;
+      pointer-events: auto;
+    }
+
+    .dashboard h3 {
+      font-size: 16px;
+      color: #ffd32a;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dashboard p {
+      color: #cbd5e1;
+      font-size: 13px;
+    }
+
+    .dashboard .key-badge {
+      display: inline-block;
+      background: #3a3b45;
+      border: 1px solid #555;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-weight: bold;
+      font-size: 11px;
+      color: #fff;
+    }
+
+    .dashboard a {
+      display: inline-block;
+      margin-top: 8px;
+      color: #4cd137;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 12px;
+      transition: color 0.2s;
+    }
+
+    .dashboard a:hover {
+      color: #2ecc71;
+      text-decoration: underline;
+    }
+
+    /* 자동차 디자인 */
+    #car {
+      position: absolute; /* 절대 위치 필수 */
+      left: 100px;
+      top: 150px;
+      width: 75px;
+      height: 40px;
+      transition: transform 0.1s ease-out; /* 회전 전환 */
+      z-index: 5;
+    }
+
+    /* 자동차 본체 (SVG 벡터 그래픽으로 귀엽고 정교한 스포츠카 표현) */
+    .car-sprite {
+      width: 100%;
+      height: 100%;
+      background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 40'><rect x='5' y='5' width='70' height='30' rx='10' fill='%239b59b6'/><rect x='15' y='8' width='50' height='24' rx='6' fill='%238e44ad'/><rect x='25' y='10' width='24' height='20' rx='4' fill='%232c3e50'/><rect x='28' y='12' width='16' height='16' rx='2' fill='%2334495e'/><circle cx='62' cy='12' r='3' fill='%23f1c40f'/><circle cx='62' cy='28' r='3' fill='%23f1c40f'/><rect x='5' y='10' width='3' height='4' rx='1' fill='%23e74c3c'/><rect x='5' y='26' width='3' height='4' rx='1' fill='%23e74c3c'/><rect x='18' y='2' width='12' height='4' rx='1' fill='%23111'/><rect x='52' y='2' width='12' height='4' rx='1' fill='%23111'/><rect x='18' y='34' width='12' height='4' rx='1' fill='%23111'/><rect x='52' y='34' width='12' height='4' rx='1' fill='%23111'/><rect x='45' y='18' width='12' height='4' rx='1' fill='%23ffffff' opacity='0.7'/></svg>") no-repeat center/contain;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5));
+    }
+
+    /* 배기 연기 효과 (이동할 때 생동감 부여) */
+    .exhaust-smoke {
+      position: absolute;
+      left: -12px;
+      top: 14px;
+      width: 12px;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: 50%;
+      animation: puff 0.3s infinite alternate;
+    }
+
+    @keyframes puff {
+      0% { transform: scale(0.8) translateX(0); opacity: 0.3; }
+      100% { transform: scale(1.2) translateX(-4px); opacity: 0.7; }
+    }
+  </style>
+  <script>
+    // 1. 초기 좌표 및 설정
+    var x = 120, y = 160;
+    var step = 15;        // 이동 거리 (15px로 더 시원하게 이동)
+    var borderWidth = 6;  // 벽 두께
+    var carWidth = 75;    // 자동차 가로 크기
+    var carHeight = 40;   // 자동차 세로 크기
+    var angle = 0;        // 자동차 회전 각도
+
+    // 2. 페이지 로딩이 완료되면 실행
+    window.onload = function() {
+      var car = document.getElementById("car");
+
+      // 3. 키보드를 누를 때마다 실행
+      window.onkeydown = function(e) {
+        // 방향키 기본 스크롤 방지
+        if ([37, 38, 39, 40].indexOf(e.keyCode) > -1) {
+          e.preventDefault();
+        }
+
+        // 이동 가능한 최대 좌표 계산
+        var maxX = window.innerWidth - (borderWidth * 2) - carWidth;
+        var maxY = window.innerHeight - (borderWidth * 2) - carHeight;
+
+        switch (e.keyCode) {
+          case 37: // 왼쪽
+            if (x - step >= 0) { x -= step; } else { x = 0; }
+            angle = 180; // 왼쪽 바라보기
+            break;
+          case 38: // 위쪽
+            if (y - step >= 0) { y -= step; } else { y = 0; }
+            angle = 270; // 위쪽 바라보기
+            break;
+          case 39: // 오른쪽
+            if (x + step <= maxX) { x += step; } else { x = maxX; }
+            angle = 0;   // 오른쪽 바라보기
+            break;
+          case 40: // 아래쪽
+            if (y + step <= maxY) { y += step; } else { y = maxY; }
+            angle = 90;  // 아래쪽 바라보기
+            break;
+        }
+
+        // 변경된 좌표 및 회전 각도를 자동차(DOM)에 반영
+        car.style.left = x + "px";
+        car.style.top = y + "px";
+        car.style.transform = "rotate(" + angle + "deg)";
+      };
+    };
+  </script>
+</head>
+<body>
+  <div class="dashboard">
+    <h3>🚗 키보드 자동차 미니 게임</h3>
+    <p>방향키 <span class="key-badge">←</span> <span class="key-badge">↑</span> <span class="key-badge">→</span> <span class="key-badge">↓</span> 로 보라색 스포츠카를 운전해보세요!</p>
+    <a href="portfolio.html">&larr; 포트폴리오로 돌아가기</a>
+  </div>
+
+  <div id="car">
+    <div class="exhaust-smoke"></div>
+    <div class="car-sprite"></div>
+  </div>
+</body>
+</html>
