@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="style.css">
   <style>
     .order-form div {
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .menu-item {
       padding: 10px;
@@ -30,6 +30,13 @@
       padding: 10px 20px;
       font-size: 16px;
       cursor: pointer;
+    }
+    #addrWarning {
+      display: none;
+      color: #d93025;
+      font-size: 13px;
+      font-weight: bold;
+      margin-top: 5px;
     }
   </style>
 </head>
@@ -71,7 +78,8 @@
 
         <div>
           <label for="address"><strong>배달 주소:</strong></label><br>
-          <input type="text" id="address" class="input-box" placeholder="배달받을 주소를 입력하세요" onblur="checkAddress()">
+          <input type="text" id="address" class="input-box" placeholder="배달받을 주소를 입력하세요" onblur="checkAddress()" oninput="hideWarning()">
+          <p id="addrWarning">※ 배달 주소를 반드시 입력해주세요!</p>
         </div>
 
         <div>
@@ -101,27 +109,42 @@
           document.getElementById("total").value = total;
         }
 
-        // 배달 주소 미입력 시 경고만 띄우고 포커스는 가두지 않음 (onblur)
+        // 주소창에서 포커스가 벗어날 때(onblur) 팝업 대신 경고 문구 표시
         function checkAddress() {
           var addrInput = document.getElementById("address");
+          var warning = document.getElementById("addrWarning");
           if (addrInput.value.trim() === "") {
-            alert("배달 주소를 반드시 입력해주세요!");
+            warning.style.display = "block";
+          } else {
+            warning.style.display = "none";
           }
         }
 
-        // 폼 전송 제어 (onsubmit)
+        // 주소를 입력하기 시작하면 경고 문구 숨김
+        function hideWarning() {
+          var addrInput = document.getElementById("address");
+          var warning = document.getElementById("addrWarning");
+          if (addrInput.value.trim() !== "") {
+            warning.style.display = "none";
+          }
+        }
+
+        // 주문하기 버튼 클릭 시 (1순위: 메뉴 확인 -> 2순위: 주소 확인)
         function validate(e) {
-          e.preventDefault(); // 페이지 이동 막기
+          e.preventDefault();
 
           var total = parseInt(document.getElementById("total").value);
           var addrInput = document.getElementById("address");
 
+          // 1번째 검사: 메뉴 미선택 시 가장 먼저 경고
           if (total === 0) {
             alert("메뉴를 선택해주세요.");
             return false;
           }
 
+          // 2번째 검사: 메뉴는 골랐으나 주소가 비어있을 때 경고
           if (addrInput.value.trim() === "") {
+            document.getElementById("addrWarning").style.display = "block";
             alert("배달 주소를 입력해주세요.");
             addrInput.focus();
             return false;
